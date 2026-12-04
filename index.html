@@ -4,6 +4,21 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>75+ Cancer Screener — Página inicial</title>
+<script>
+(function(){
+  var saved;
+  try { saved = localStorage.getItem('75cs_landing_language'); } catch (_) {}
+  var preferred = navigator.language || (navigator.languages && navigator.languages[0]) || 'en';
+  var lang = saved === 'pt' || saved === 'en' ? saved : (/^pt(?:-|$)/i.test(preferred) ? 'pt' : 'en');
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.documentElement.dataset.landingLang = lang;
+  document.title = '75+ Cancer Screener — ' + (lang === 'pt' ? 'Página inicial' : 'Home');
+})();
+</script>
+<style>
+html[data-landing-lang="en"] [data-lang="pt"], html:not([data-landing-lang="en"]) [data-lang="en"] {display:none!important}
+.landing-lang-switch button[aria-pressed="true"] {background:#374151;color:white}
+</style>
 
 <!-- Tailwind v2.2.19 and Alpine.js -->
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
@@ -241,27 +256,33 @@ body.app-standalone details.app-collapsible .app-muted {
 <main id="main">
   <div class="max-w-6xl mx-auto px-4 py-6">
     <header class="mb-6 text-center">
+      <div class="flex justify-end mb-3 no-print">
+        <div class="landing-lang-switch inline-flex border border-gray-200 rounded overflow-hidden text-xs font-semibold" role="group" aria-label="Language / Idioma">
+          <button type="button" data-select-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="false" class="px-3 py-1 text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2">PT</button>
+          <button type="button" data-select-lang="en" lang="en" aria-label="English" aria-pressed="false" class="px-3 py-1 text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2">EN</button>
+        </div>
+      </div>
       <h1 id="landing-title" class="text-2xl font-bold text-center uppercase">
   75+ Cancer Screener (75+CS)
 </h1>
 	
       <details id="authors-collab-details" open class="app-collapsible mt-4 text-left mx-auto max-w-3xl">
   <summary class="cursor-pointer text-sm font-semibold text-black select-none text-center">
-    Autores e Contribuidores
+    <span data-lang="pt" lang="pt-BR">Autores e Contribuidores</span><span data-lang="en" lang="en">Authors and Contributors</span>
   </summary>
   <div class="mt-2 text-sm md:text-sm">
   <div class="mt-1 text-center text-gray-500 text-sm leading-relaxed app-muted">
     <strong>
-      Disciplina de Geriatria e Gerontologia, Departamento de Medicina. Escola Paulista de Medicina (EPM), Universidade Federal de São Paulo (UNIFESP). São Paulo, Brasil.
+      <span data-lang="pt" lang="pt-BR">Disciplina de Geriatria e Gerontologia, Departamento de Medicina. Escola Paulista de Medicina (EPM), Universidade Federal de São Paulo (UNIFESP). São Paulo, Brasil.</span><span data-lang="en" lang="en">Division of Geriatrics and Gerontology, Department of Medicine. Escola Paulista de Medicina (EPM), Federal University of São Paulo (UNIFESP). São Paulo, Brazil.</span>
     </strong>
   </div>
 
   <div class="mt-1">
-    <strong>Autores:</strong> Dra. Marianne Wolff Rezende Teixeira (UNIFESP); Dr. Matheus de Oliveira Barros (UNIFESP); Dr. Luciano Pereira Soares (Insper); Dra. Adriana Bruscato Bortoluzzo (Insper); Profa. Dra. Maysa Seabra Cendoroglo (UNIFESP); Profa. Dra. Gisele Wally Braga Colleoni (UNIFESP)
+    <strong><span data-lang="pt" lang="pt-BR">Autores:</span><span data-lang="en" lang="en">Authors:</span></strong> Dra. Marianne Wolff Rezende Teixeira (UNIFESP); Dr. Matheus de Oliveira Barros (UNIFESP); Dr. Luciano Pereira Soares (Insper); Dra. Adriana Bruscato Bortoluzzo (Insper); Profa. Dra. Maysa Seabra Cendoroglo (UNIFESP); Profa. Dra. Gisele Wally Braga Colleoni (UNIFESP)
   </div>
 
   <div class="mt-1">
-    <strong>Contribuidores:</strong> Dra. Maísa Braga Aguiar (UNIFESP); Dra. Lia Alexandre Botelho de Paula (UNIFESP); Dra. Ana Beatriz Galhardi Di Tommaso (UNIFESP); Dr. Eduardo Canteiro Cruz (UNIFESP)
+    <strong><span data-lang="pt" lang="pt-BR">Contribuidores:</span><span data-lang="en" lang="en">Contributors:</span></strong> Dra. Maísa Braga Aguiar (UNIFESP); Dra. Lia Alexandre Botelho de Paula (UNIFESP); Dra. Ana Beatriz Galhardi Di Tommaso (UNIFESP); Dr. Eduardo Canteiro Cruz (UNIFESP)
   </div>
 </div>
 </details>
@@ -271,16 +292,16 @@ body.app-standalone details.app-collapsible .app-muted {
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <div class="bg-white rounded-lg shadow p-5 border border-gray-100">
-        <h2 class="text-base md:text-lg font-bold text-blue-700">Rastreamento de Câncer de Mama, Colorretal e Próstata</h2>
-        <div class="mt-4 flex items-center space-x-3">
+        <h2 class="text-base md:text-lg font-bold text-blue-700"><span data-lang="pt" lang="pt-BR">Rastreamento de Câncer de Mama, Colorretal e Próstata</span><span data-lang="en" lang="en">Breast, Colorectal and Prostate Cancer Screening</span></h2>
+        <div class="mt-4 flex items-center gap-3 flex-wrap">
 <a href="https://diggunifesp.github.io/75cs-calculator" class="bg-blue-700 hover:bg-blue-800 text-white rounded px-4 py-2 text-sm md:text-base inline-flex items-center justify-center">English</a>
           <a href="https://diggunifesp.github.io/75cs-calculator/pt/" class="btn-blue-pt rounded px-4 py-2 text-sm md:text-base inline-flex items-center justify-center">Português</a>
         </div>
       </div>
 
       <div class="bg-white rounded-lg shadow p-5 border border-gray-100">
-        <h2 class="text-base md:text-lg font-bold text-custom-blue">Rastreamento de Câncer de Pulmão</h2>
-        <div class="mt-4 flex items-center space-x-3">
+        <h2 class="text-base md:text-lg font-bold text-custom-blue"><span data-lang="pt" lang="pt-BR">Rastreamento de Câncer de Pulmão</span><span data-lang="en" lang="en">Lung Cancer Screening</span></h2>
+        <div class="mt-4 flex items-center gap-3 flex-wrap">
           <a href="https://diggunifesp.github.io/75lungcs-calculator/" class="btn-custom rounded px-4 py-2 text-sm md:text-base inline-flex items-center justify-center">English</a>
           <a href="https://diggunifesp.github.io/75lungcs-calculator/pt/" class="btn-teal-pt rounded px-4 py-2 text-sm md:text-base inline-flex items-center justify-center">Português</a>
         </div>
@@ -290,11 +311,32 @@ body.app-standalone details.app-collapsible .app-muted {
 
     <!-- Footer -->
     <footer class="mt-10 text-center text-gray-400 text-xs">
-     Todos os direitos reservados. © 2025 Departamento de Medicina, Escola Paulista de Medicina (EPM), Universidade Federal de São Paulo (UNIFESP). São Paulo, Brasil.
+     <span data-lang="pt" lang="pt-BR">Todos os direitos reservados. © 2025 Departamento de Medicina, Escola Paulista de Medicina (EPM), Universidade Federal de São Paulo (UNIFESP). São Paulo, Brasil.</span><span data-lang="en" lang="en">All rights reserved. © 2025 Department of Medicine, Escola Paulista de Medicina (EPM), Federal University of São Paulo (UNIFESP). São Paulo, Brazil.</span>
     </footer>
 
   </div>
 </main>
+<script id="landing-language-js">
+(function(){
+  function selectLanguage(lang, persist){
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    document.documentElement.dataset.landingLang = lang;
+    document.title = '75+ Cancer Screener — ' + (lang === 'pt' ? 'Página inicial' : 'Home');
+    document.querySelectorAll('[data-select-lang]').forEach(function(button){
+      button.setAttribute('aria-pressed', String(button.dataset.selectLang === lang));
+    });
+    document.querySelectorAll('section a[href*="75cs-calculator"], section a[href*="75lungcs-calculator"]').forEach(function(link){
+      var isPt = /\/pt\/?$/.test(new URL(link.href).pathname);
+      link.style.order = (isPt === (lang === 'pt')) ? '0' : '1';
+    });
+    if(persist){try {localStorage.setItem('75cs_landing_language',lang);} catch(_) {}}
+  }
+  document.querySelectorAll('[data-select-lang]').forEach(function(button){
+    button.addEventListener('click',function(){selectLanguage(button.dataset.selectLang,true);});
+  });
+  selectLanguage(document.documentElement.dataset.landingLang || 'pt',false);
+})();
+</script>
 <script id="landing-app-js">
 (function(){
   // App-mode detection (iOS + display-mode)
@@ -324,8 +366,8 @@ body.app-standalone details.app-collapsible .app-muted {
       el.className = 'install-prompt no-print';
       el.innerHTML =
         '<div class="row">' +
-          '<div class="txt">Para uma experiência mais limpa, instale este site como aplicativo no seu dispositivo.</div>' +
-          '<button class="btn primary" type="button" id="ip-how">Como</button>' +
+          '<div class="txt"><span data-lang="pt" lang="pt-BR">Para uma experiência mais limpa, instale este site como aplicativo no seu dispositivo.</span><span data-lang="en" lang="en">For a cleaner experience, install this site as an app on your device.</span></div>' +
+          '<button class="btn primary" type="button" id="ip-how"><span data-lang="pt" lang="pt-BR">Como</span><span data-lang="en" lang="en">How</span></button>' +
           '<button class="btn" type="button" id="ip-x">✕</button>' +
         '</div>' +
         '<div class="hint" id="ip-hint"></div>';
@@ -336,8 +378,8 @@ body.app-standalone details.app-collapsible .app-muted {
 
       el.querySelector('#ip-how').addEventListener('click', function(){
         hint.innerHTML =
-          '<b>On iPhone/iPad:</b> tap <b>Share</b> → <b>Add to Home Screen</b>.<br>' +
-          '<b>On Android:</b> open the browser menu and tap <b>Add to Home Screen</b> or <b>Install app</b>.';
+          '<span data-lang="pt" lang="pt-BR"><b>No iPhone/iPad:</b> toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b>.</span><span data-lang="en" lang="en"><b>On iPhone/iPad:</b> tap <b>Share</b> → <b>Add to Home Screen</b>.</span><br>' +
+          '<span data-lang="pt" lang="pt-BR"><b>No Android:</b> abra o menu do navegador e toque em <b>Adicionar à tela inicial</b> ou <b>Instalar aplicativo</b>.</span><span data-lang="en" lang="en"><b>On Android:</b> open the browser menu and tap <b>Add to Home Screen</b> or <b>Install app</b>.</span>';
         hint.style.display = 'block';
       });
 
